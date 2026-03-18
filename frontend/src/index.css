@@ -1,0 +1,88 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Theme variables ─────────────────────────────────────────────────────── */
+/* Values are bare RGB channels so Tailwind's opacity modifiers work:        */
+/*   rgb(var(--bg-base) / 0.5)  →  rgba(8,8,8,0.5)                          */
+
+:root {
+  /* Dark (default) */
+  --bg-base:   8 8 8;
+  --bg-panel:  17 17 17;
+  --bg-card:   22 22 22;
+  --bg-hover:  30 30 30;
+  --bg-border: 42 42 42;
+
+  --txt-primary:   232 232 232;
+  --txt-secondary: 138 138 138;
+  --txt-muted:     68  68  68;
+
+  --neon-green:  0   255 136;
+  --neon-red:    255 51  85;
+  --neon-yellow: 255 204 0;
+  --neon-blue:   0   136 255;
+}
+
+html.light {
+  --bg-base:   240 240 240;
+  --bg-panel:  255 255 255;
+  --bg-card:   248 248 248;
+  --bg-hover:  232 232 232;
+  --bg-border: 212 212 212;
+
+  --txt-primary:   17  17  17;
+  --txt-secondary: 85  85  85;
+  --txt-muted:     153 153 153;
+
+  --neon-green:  0   122 72;
+  --neon-red:    204 17  51;
+  --neon-yellow: 138 106 0;
+  --neon-blue:   0   102 204;
+}
+
+/* ── Reset ───────────────────────────────────────────────────────────────── */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body, #root {
+  height: 100%;
+  background-color: rgb(var(--bg-base));
+  color: rgb(var(--txt-primary));
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 14px;
+}
+
+/* ── Scrollbars ──────────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: rgb(var(--bg-panel)); }
+::-webkit-scrollbar-thumb { background: rgb(var(--bg-border)); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: rgb(var(--bg-hover)); }
+
+/* ── Utility classes ─────────────────────────────────────────────────────── */
+.num { font-family: 'JetBrains Mono', 'Roboto Mono', monospace; }
+
+.text-pos  { color: rgb(var(--neon-green)); }
+.text-neg  { color: rgb(var(--neon-red)); }
+.text-warn { color: rgb(var(--neon-yellow)); }
+
+.card-glow-green { box-shadow: 0 0 16px rgb(var(--neon-green) / 0.08); }
+.card-glow-red   { box-shadow: 0 0 16px rgb(var(--neon-red)   / 0.08); }
+
+/* ── Table ───────────────────────────────────────────────────────────────── */
+tr.txn-row:hover td { background-color: rgb(var(--bg-hover)); }
+
+/* ── Animation ───────────────────────────────────────────────────────────── */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.fade-in { animation: fadeIn 0.18s ease-out; }
+
+/* ── Badge ───────────────────────────────────────────────────────────────── */
+.badge {
+  @apply inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-medium;
+}
