@@ -3,6 +3,7 @@ import { AlertTriangle, CheckCircle, Loader, ChevronUp, ChevronDown, ChevronsUpD
 import { getTransactions, getCategories } from "../../api/client.js";
 import { fmtCurrency } from "../../utils/fmt.js";
 import CategoryCell from "./CategoryCell.jsx";
+import MerchantCell from "./MerchantCell.jsx";
 import FilterBar from "./FilterBar.jsx";
 
 const now = new Date();
@@ -121,7 +122,7 @@ export default function TransactionTable({ accounts }) {
             <table className="w-full border-collapse text-xs">
               <thead>
                 <tr className="border-b border-bg-border bg-bg-panel">
-                  {["Date","Account","Description","Category"].map(h => (
+                  {["Date","Merchant","Description","Category"].map(h => (
                     <th key={h} className="px-3 py-2.5 text-left text-[10px] text-txt-muted uppercase tracking-widest font-medium whitespace-nowrap">
                       {h}
                     </th>
@@ -146,9 +147,7 @@ export default function TransactionTable({ accounts }) {
                     <td className="px-3 py-2 font-mono text-txt-muted whitespace-nowrap">
                       {txn.date}
                     </td>
-                    <td className="px-3 py-2 text-txt-muted whitespace-nowrap max-w-[120px] truncate">
-                      {txn.account?.name || "—"}
-                    </td>
+                    <MerchantCell txn={txn} onUpdated={handleUpdated} />
                     <td className="px-3 py-2 text-txt-secondary max-w-[220px] truncate" title={txn.description}>
                       {txn.description}
                     </td>

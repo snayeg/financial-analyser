@@ -165,6 +165,15 @@ def _build_financial_context(
 
     target_rate = float(_get_setting(db, "target_savings_rate", "20"))
 
+    # Merchant-level spending summary
+    merchant_totals: dict = {}
+    for t in txns:
+        if t.amount >= 0:
+            continue
+        key = t.merchant or t.description[:40]
+        merchant_totals[key] = merchant_totals.get(key, 0) + abs(t.amount)
+    top_merchants = sorted(merchant_totals.items(), key=lambda x: x[1], reverse=True)[:20]
+
     lines = [
         f"Month: {MONTH_NAMES[month-1]} {year}",
         f"Total income: R{income:,.0f}",
@@ -176,6 +185,8 @@ def _build_financial_context(
         lines.append(f"Previous month income: R{prev_income:,.0f}, expenses: R{prev_expenses:,.0f}")
     if top_cats:
         lines.append("Top expense categories: " + ", ".join(f"{c} R{v:,.0f}" for c, v in top_cats))
+    if top_merchants:
+        lines.append("Spending by merchant: " + ", ".join(f"{m} R{v:,.0f}" for m, v in top_merchants))
 
     return "\n".join(lines)
 

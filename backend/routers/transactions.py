@@ -5,7 +5,7 @@ from sqlalchemy import extract, func
 
 from database import get_db
 from models import Transaction, Category, Account
-from schemas import TransactionOut, TransactionCategoryUpdate
+from schemas import TransactionOut, TransactionCategoryUpdate, TransactionMerchantUpdate
 
 router = APIRouter(prefix="/api/transactions", tags=["transactions"])
 
@@ -66,6 +66,21 @@ def update_category(
     txn.category_id = payload.category_id
     txn.manual_override = True
     txn.is_flagged = False
+    db.commit()
+    db.refresh(txn)
+    return txn
+
+
+@router.put("/{txn_id}/merchant", response_model=TransactionOut)
+def update_merchant(
+    txn_id: int,
+    payload: TransactionMerchantUpdate,
+    db: Session = Depends(get_db),
+):
+    txn = _base_query(db).filter(Transaction.id == txn_id).first()
+    if not txn:
+        raise HTTPException(status_code=404, detail="Transaction not found")
+    txn.merchant = payload.merchant.strip() if payload.merchant else None
     db.commit()
     db.refresh(txn)
     return txn

@@ -114,6 +114,7 @@ def _run_migrations(conn):
         "ALTER TABLE merchant_cache ADD COLUMN source TEXT DEFAULT 'gemini'",
         "ALTER TABLE transactions ADD COLUMN is_recurring BOOLEAN DEFAULT 0",
         "ALTER TABLE transactions ADD COLUMN recurrence_type TEXT",
+        "ALTER TABLE transactions ADD COLUMN merchant TEXT",
     ]
     for sql in migrations:
         try:

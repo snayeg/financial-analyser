@@ -12,6 +12,7 @@ from schemas import StatementOut
 from services.pdf_parser import parse_pdf
 from services.categorizer import categorize, CONFIDENCE_THRESHOLD, INCOME_CATEGORIES
 from services.recurring_detector import run_detection
+from services.merchant_cleaner import clean_merchant
 
 logger = logging.getLogger(__name__)
 
@@ -103,6 +104,7 @@ async def upload_statement(
                 date=row["date"],
                 description=row["description"],
                 raw_description=row["description"],
+                merchant=clean_merchant(row["description"]),
                 amount=row["amount"],
                 transaction_type=row.get("transaction_type"),
                 category_id=cat.id if cat else None,

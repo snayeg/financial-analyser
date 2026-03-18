@@ -104,6 +104,8 @@ class Transaction(Base):
     confidence_score = Column(Float, default=0.0)
     # True if confidence < threshold → needs review
     is_flagged = Column(Boolean, default=False)
+    # Clean merchant name (auto-populated, user-editable)
+    merchant = Column(String, nullable=True)
     # True if user manually chose a category
     manual_override = Column(Boolean, default=False)
     notes = Column(String)

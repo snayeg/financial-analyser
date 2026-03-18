@@ -83,6 +83,10 @@ class TransactionCategoryUpdate(BaseModel):
     category_id: Optional[int]
 
 
+class TransactionMerchantUpdate(BaseModel):
+    merchant: Optional[str]
+
+
 class CategoryNested(BaseModel):
     id: int
     name: str
@@ -116,6 +120,7 @@ class TransactionOut(BaseModel):
     manual_override: bool
     notes: Optional[str]
     created_at: datetime
+    merchant: Optional[str] = None
     is_recurring: bool = False
     recurrence_type: Optional[str] = None
     category: Optional[CategoryNested]

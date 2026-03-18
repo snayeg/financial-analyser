@@ -28,8 +28,10 @@ export const uploadStatement = (file, accountId) => {
 
 // ── Transactions ──────────────────────────────────────────────────────────────
 export const getTransactions = (params)     => api.get("/transactions/", { params }).then(r => r.data);
-export const updateCategory  = (id, catId)  =>
+export const updateCategory  = (id, catId)    =>
   api.put(`/transactions/${id}/category`, { category_id: catId }).then(r => r.data);
+export const updateMerchant  = (id, merchant) =>
+  api.put(`/transactions/${id}/merchant`, { merchant }).then(r => r.data);
 
 // ── Summary ───────────────────────────────────────────────────────────────────
 export const getSummary = (params) =>
